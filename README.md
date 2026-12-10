@@ -1,40 +1,34 @@
-# Neural Network Backpropagation
+# Neural Network Backpropagation from Scratch
 
 ## Overview
+This project implements the backward pass of a small neural network in NumPy, without any automatic differentiation library. Each gradient is derived by hand, coded, and checked against numerical gradients.
 
-This project demonstrates the implementation of a neural network training process from scratch using NumPy. The project focuses on understanding the mathematical foundations of backpropagation, reverse-mode differentiation, Jacobian composition, and gradient verification without relying on automatic differentiation frameworks.
+## Network
+A two-layer regression network: an affine layer, a ReLU activation, an affine output layer, and a mean squared error loss.
 
-## Features
+## What is covered
+- Gradient of the loss with respect to the predictions
+- Backward step for the output layer (gradients for the hidden activations, output weights and bias)
+- Backward step for ReLU (gradient passes only where the input is positive)
+- Backward step for the input layer (gradients for the weights, bias and inputs, with the bias gradient summed over the batch)
+- A full forward and backward pass that returns the loss and the gradients for all parameters
+- A short write-up on why reverse-mode differentiation suits a scalar loss, and why the order of the Jacobians reverses
 
-- Forward propagation
-- ReLU activation function
-- Backpropagation from scratch
-- Reverse-mode differentiation
-- Jacobian pullbacks
-- Gradient computation for network parameters
-- Finite-difference gradient checking
-- Fully vectorised NumPy implementation
+## Verification
+Every backward step, and the full network, is checked against central finite differences. The checks compare analytical and numerical gradients using relative error, and all pass with an error below 2e-5.
 
-## Technologies Used
+## Not included
+There is no training loop or optimiser. The project covers computing gradients correctly, not updating weights.
 
-- Python
-- NumPy
-- Jupyter Notebook
+## Technical stack
+Python, NumPy, Jupyter Notebook
 
-## Learning Objectives
+## Repository contents
+- `neural-network-backpropagation.ipynb`: derivations, implementation and gradient checks
+- `neural-network-backpropagation-report.pdf`: PDF export of the notebook, including the check outputs
+- `README.md`: project documentation
 
-This project explores:
-
-- Neural network fundamentals
-- Chain rule and Jacobian composition
-- Vector-Jacobian Products (VJP)
-- Reverse-mode automatic differentiation
-- Gradient verification techniques
-- Numerical optimisation concepts
-
-## Repository Contents
-
-- `neural-network-backpropagation.ipynb` — Complete implementation of the neural network and backpropagation algorithm.
-- `neural-network-backpropagation-report.pdf` — Project report and experimental results.
-- `README.md` — Project documentation and overview.
-
+## How to run
+1. Install the dependencies: `pip install numpy jupyter`
+2. Open `neural-network-backpropagation.ipynb` in Jupyter.
+3. Run all cells. Each section ends with a check that prints a "checks passed" message.
