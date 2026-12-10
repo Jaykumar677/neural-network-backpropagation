@@ -1,4 +1,4 @@
-# Neural Network Backpropagation from Scratch
+# Neural Network Backpropagation
 
 ## Overview
 This project implements the backward pass of a small neural network in NumPy, without any automatic differentiation library. Each gradient is derived by hand, coded, and checked against numerical gradients.
